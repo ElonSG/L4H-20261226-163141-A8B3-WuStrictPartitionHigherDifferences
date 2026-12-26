@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261226-163141-A8B3-WuStrictPartitionHigherDifferences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "44d9f4f9bd9c112c9d2a27658500a25466afb6062d191840ca5a8f0cf78dfa4a",
+      "source": {
+        "revision": "e05e696a1ddc9066e9cc38168107f1f00a107610",
+        "path": "README.md",
+        "sha256": "dfc9276fe1f58c3a26c7e1350defbed1dc6a6543505e7f7fa4d1a80e1b27ee37",
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "Gus Wiseman, OEIS A377285, revision twenty-six, lines three through five, Chai Wah Wu’s conjecture for all orders above twelve.",
+        "prior_credit": "Chai Wah Wu proposed this conjecture in Gus Wiseman’s entry in December 2024. The December 2026 note by ckpxgfnksd-max treats orders thirteen to one hundred. The separate computation in trureturing issue 29599 is bounded in both variables. The Open Math Agents statement is by eltociear."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are the forward differences of the strict partition counts nonzero at every input for every order above twelve? In symbols, do all integers $r\\ge 13$ and $m\\ge 0$ satisfy\n\n$$D_r(m)\\ne 0\\,?$$",
+          "title": "Wu’s conjecture on zeros of higher differences of the strict partition counts",
+          "value": "An estimate that guarantees positivity eventually for each fixed order still leaves the earlier inputs to check. Wu asks whether even one exact cancellation is possible anywhere in this unbounded family."
+        },
+        "zh": {
+          "statement": "从第十三阶起，严格分拆数的向前差分是否都处处非零？也就是说，是否对所有整数 $r\\ge 13$ 和 $m\\ge 0$ 都有\n\n$$D_r(m)\\ne 0\\,?$$",
+          "title": "Chai Wah Wu 关于严格分拆数高阶差分零点的猜想",
+          "value": "即使每个固定阶数的差分从某处起都为正，仍需检查此前的各项。Wu 问的是，在阶数和下标都没有上界时，能否有任何一次恰好相消。"
+        }
+      }
+    }
+  }
 }
