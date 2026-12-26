@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "44d9f4f9bd9c112c9d2a27658500a25466afb6062d191840ca5a8f0cf78dfa4a",
-      "source": {
-        "revision": "e05e696a1ddc9066e9cc38168107f1f00a107610",
-        "path": "README.md",
-        "sha256": "dfc9276fe1f58c3a26c7e1350defbed1dc6a6543505e7f7fa4d1a80e1b27ee37",
-        "authors": [
-          "Chai Wah Wu"
-        ],
-        "locator": "Gus Wiseman, OEIS A377285, revision twenty-six, lines three through five, Chai Wah Wu’s conjecture for all orders above twelve.",
-        "prior_credit": "Chai Wah Wu proposed this conjecture in Gus Wiseman’s entry in December 2024. The December 2026 note by ckpxgfnksd-max treats orders thirteen to one hundred. The separate computation in trureturing issue 29599 is bounded in both variables. The Open Math Agents statement is by eltociear."
-      },
       "reading": {
         "en": {
           "statement": "Are the forward differences of the strict partition counts nonzero at every input for every order above twelve? In symbols, do all integers $r\\ge 13$ and $m\\ge 0$ satisfy\n\n$$D_r(m)\\ne 0\\,?$$",
@@ -35,7 +23,43 @@
           "title": "Chai Wah Wu 关于严格分拆数高阶差分零点的猜想",
           "value": "即使每个固定阶数的差分从某处起都为正，仍需检查此前的各项。Wu 问的是，在阶数和下标都没有上界时，能否有任何一次恰好相消。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Order thirteen is included and twelve is excluded. Input zero is included in every row. No upper bound or eventual qualification.",
+        "correspondence": {
+          "conclusion": "At every order above twelve the forward differences are everywhere nonzero.",
+          "correspondence": "Each row is formed by iterating next minus current from the distinct partition counts. Any zero would have a least input and thus a strictly positive first position. The sentinel value zero is equivalent to having no such input. The order variable r replaces n in the original conjecture.",
+          "definitions": "Nonnegative inputs and difference orders. Partition parts are distinct positive integers. Every subtraction takes place in the integers.",
+          "hypotheses": "Let $q(m)$ count partitions of a nonnegative integer $m$ into distinct positive parts, ignoring order. Count the empty partition once, so $q(0)=1$. Define integer forward differences by\n\n$$D_0(m)=q(m),\\qquad D_{r+1}(m)=D_r(m+1)-D_r(m).$$\n\nPosition one in a row corresponds to $m=0$.",
+          "reviewer": "site-review-Y-GEt30pSmZxXANUuxycA2RkDd3Pk5cxmd-rP2b2tRM",
+          "scope": "Order thirteen is included and twelve is excluded. Input zero is included in every row. No upper bound or eventual qualification.",
+          "source_statement": "Are the forward differences of the strict partition counts nonzero at every input for every order above twelve? In symbols, do all integers $r\\ge 13$ and $m\\ge 0$ satisfy\n\n$$D_r(m)\\ne 0\\,?$$"
+        },
+        "dependencies": "Mathlib distinct partitions and their finite cardinality, natural recursion and integer subtraction.",
+        "domains": "Nonnegative inputs and difference orders. Partition parts are distinct positive integers. Every subtraction takes place in the integers.",
+        "evidence": {
+          "audit_sha256": "a4096052179c2d4c50a58197acd59d5f8c323f11129933bdc012c86267504916",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d0152381f08534091c4dd36e4f87dab919e964cfd4d4be65138561cec673ed53"
+        },
+        "nonvacuity": "The empty partition gives one. The ninth row begins with sixty-four and the thirteenth with five hundred fifty. The twelfth row has a zero at input forty-six.",
+        "preparer": "site-publication-e05e696a1ddc9066e9cc38168107f1f00a107610",
+        "reviewer": "site-review-Y-GEt30pSmZxXANUuxycA2RkDd3Pk5cxmd-rP2b2tRM",
+        "source_sha256": "dfc9276fe1f58c3a26c7e1350defbed1dc6a6543505e7f7fa4d1a80e1b27ee37",
+        "target_digest": "44d9f4f9bd9c112c9d2a27658500a25466afb6062d191840ca5a8f0cf78dfa4a"
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "Gus Wiseman, OEIS A377285, revision twenty-six, lines three through five, Chai Wah Wu’s conjecture for all orders above twelve.",
+        "path": "README.md",
+        "prior_credit": "Chai Wah Wu proposed this conjecture in Gus Wiseman’s entry in December 2024. The December 2026 note by ckpxgfnksd-max treats orders thirteen to one hundred. The separate computation in trureturing issue 29599 is bounded in both variables. The Open Math Agents statement is by eltociear.",
+        "revision": "e05e696a1ddc9066e9cc38168107f1f00a107610",
+        "sha256": "dfc9276fe1f58c3a26c7e1350defbed1dc6a6543505e7f7fa4d1a80e1b27ee37"
+      },
+      "state": "ready",
+      "target_digest": "44d9f4f9bd9c112c9d2a27658500a25466afb6062d191840ca5a8f0cf78dfa4a"
     }
   }
 }

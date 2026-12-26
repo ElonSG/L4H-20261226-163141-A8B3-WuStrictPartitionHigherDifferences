@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "strict partition numbers A000009",
+      "id": "parts",
+      "lean_fragment": "((Nat.Partition.distincts m).card : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n-th differences",
+      "id": "step",
+      "lean_fragment": "strictPartitionDiff r (m + 1) - strictPartitionDiff r m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n > 12",
+      "id": "orders",
+      "lean_fragment": "∀ r : ℕ, 12 < r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = 0",
+      "id": "none",
+      "lean_fragment": "∀ m : ℕ, strictPartitionDiff r m ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e05e696a1ddc9066e9cc38168107f1f00a107610",
+  "reading": {
+    "en": {
+      "contribution": "An estimate that guarantees positivity eventually for each fixed order still leaves the earlier inputs to check. Wu asks whether even one exact cancellation is possible anywhere in this unbounded family.",
+      "credit": "Chai Wah Wu proposed this conjecture in Gus Wiseman’s entry in December 2024. The December 2026 note by ckpxgfnksd-max treats orders thirteen to one hundred. The separate computation in trureturing issue 29599 is bounded in both variables. The Open Math Agents statement is by eltociear.",
+      "motivation": "The first zero in the twelfth row is at position forty-seven. What changes after the twelfth round of subtraction?",
+      "statement": "Are the forward differences of the strict partition counts nonzero at every input for every order above twelve? In symbols, do all integers $r\\ge 13$ and $m\\ge 0$ satisfy\n\n$$D_r(m)\\ne 0\\,?$$",
+      "title": "Wu’s conjecture on zeros of higher differences of the strict partition counts"
+    },
+    "zh": {
+      "contribution": "即使每个固定阶数的差分从某处起都为正，仍需检查此前的各项。Wu 问的是，在阶数和下标都没有上界时，能否有任何一次恰好相消。",
+      "credit": "Chai Wah Wu 于 2024 年 12 月在 Gus Wiseman 的条目中提出此猜想。ckpxgfnksd-max 于 2026 年 12 月讨论了第十三至第一百阶。trureturing 第 29599 号讨论中的计算限制了阶数和下标。Open Math Agents 上的命题由 eltociear 写出。",
+      "motivation": "十二阶差分的第一个零出现在第四十七个位置。继续作差，还会有零出现吗？",
+      "statement": "从第十三阶起，严格分拆数的向前差分是否都处处非零？也就是说，是否对所有整数 $r\\ge 13$ 和 $m\\ge 0$ 都有\n\n$$D_r(m)\\ne 0\\,?$$",
+      "title": "Chai Wah Wu 关于严格分拆数高阶差分零点的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-163141-A8B3-WuStrictPartitionHigherDifferences",
+  "review_scope": {
+    "boundary_cases": "Order thirteen is included and twelve is excluded. Input zero is included in every row. No upper bound or eventual qualification.",
+    "correspondence": {
+      "conclusion": "At every order above twelve the forward differences are everywhere nonzero.",
+      "correspondence": "Each row is formed by iterating next minus current from the distinct partition counts. Any zero would have a least input and thus a strictly positive first position. The sentinel value zero is equivalent to having no such input. The order variable r replaces n in the original conjecture.",
+      "definitions": "Nonnegative inputs and difference orders. Partition parts are distinct positive integers. Every subtraction takes place in the integers.",
+      "hypotheses": "Let $q(m)$ count partitions of a nonnegative integer $m$ into distinct positive parts, ignoring order. Count the empty partition once, so $q(0)=1$. Define integer forward differences by\n\n$$D_0(m)=q(m),\\qquad D_{r+1}(m)=D_r(m+1)-D_r(m).$$\n\nPosition one in a row corresponds to $m=0$.",
+      "reviewer": "site-review-Y-GEt30pSmZxXANUuxycA2RkDd3Pk5cxmd-rP2b2tRM",
+      "scope": "Order thirteen is included and twelve is excluded. Input zero is included in every row. No upper bound or eventual qualification.",
+      "source_statement": "Are the forward differences of the strict partition counts nonzero at every input for every order above twelve? In symbols, do all integers $r\\ge 13$ and $m\\ge 0$ satisfy\n\n$$D_r(m)\\ne 0\\,?$$"
+    },
+    "dependencies": "Mathlib distinct partitions and their finite cardinality, natural recursion and integer subtraction.",
+    "domains": "Nonnegative inputs and difference orders. Partition parts are distinct positive integers. Every subtraction takes place in the integers.",
+    "nonvacuity": "The empty partition gives one. The ninth row begins with sixty-four and the thirteenth with five hundred fifty. The twelfth row has a zero at input forty-six.",
+    "preparer": "site-publication-e05e696a1ddc9066e9cc38168107f1f00a107610",
+    "reviewer": "site-review-Y-GEt30pSmZxXANUuxycA2RkDd3Pk5cxmd-rP2b2tRM",
+    "source_sha256": "dfc9276fe1f58c3a26c7e1350defbed1dc6a6543505e7f7fa4d1a80e1b27ee37",
+    "target_digest": "44d9f4f9bd9c112c9d2a27658500a25466afb6062d191840ca5a8f0cf78dfa4a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "Gus Wiseman, OEIS A377285, revision twenty-six, lines three through five, Chai Wah Wu’s conjecture for all orders above twelve.",
+    "path": "README.md",
+    "prior_credit": "Chai Wah Wu proposed this conjecture in Gus Wiseman’s entry in December 2024. The December 2026 note by ckpxgfnksd-max treats orders thirteen to one hundred. The separate computation in trureturing issue 29599 is bounded in both variables. The Open Math Agents statement is by eltociear.",
+    "revision": "e05e696a1ddc9066e9cc38168107f1f00a107610",
+    "sha256": "dfc9276fe1f58c3a26c7e1350defbed1dc6a6543505e7f7fa4d1a80e1b27ee37"
+  },
+  "source_digest": "dfc9276fe1f58c3a26c7e1350defbed1dc6a6543505e7f7fa4d1a80e1b27ee37",
+  "sources": {
+    "README.md": {
+      "sha256": "dfc9276fe1f58c3a26c7e1350defbed1dc6a6543505e7f7fa4d1a80e1b27ee37"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.Basic\n\ndef strictPartitionDiff : ℕ → ℕ → ℤ\n  | 0, m => ((Nat.Partition.distincts m).card : ℤ)\n  | r + 1, m => strictPartitionDiff r (m + 1) - strictPartitionDiff r m\n\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 12 < r → ∀ m : ℕ, strictPartitionDiff r m ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "44d9f4f9bd9c112c9d2a27658500a25466afb6062d191840ca5a8f0cf78dfa4a"
+  },
+  "target_id": "proposition"
+}
