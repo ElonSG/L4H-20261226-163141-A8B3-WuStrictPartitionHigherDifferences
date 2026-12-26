@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At input zero the empty partition is counted once. At input one there is only the singleton partition.",
+      "clause": "parts",
+      "conclusion": "The natural cardinality is cast to integers as the zeroth difference row before any subtraction.",
+      "definitions": "Nat.Partition.distincts filters natural partitions by absence of repeated parts, exactly the A000009 count.",
+      "dependencies": "The pinned Mathlib partition definition and its finite cardinality supply the only counting dependency.",
+      "hypotheses": "Parts are positive and distinct and their order is immaterial; the finite set is the ordinary set of partitions.",
+      "nonvacuity": "The first counting values are one at inputs zero, one and two, then two at input three, matching the partition product.",
+      "quantifiers": "The partition input is any natural number, with one cardinality computed at each input independently.",
+      "scope_and_credit": "The source links A000009 at line three; eltociear records the matching external definition in the credited pinned file.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero returns the original count. At input zero the next value used is the value at input one.",
+      "clause": "step",
+      "conclusion": "Iterating next-minus-current forwards gives the source row at the designated order, not the backward difference.",
+      "definitions": "One difference is the next value minus the current value, with both in the integer ring.",
+      "dependencies": "Natural recursion fixes the order and integer subtraction fixes the signs. The external forward function has the same equation.",
+      "hypotheses": "No modular reduction or positivity assumption is part of the definition. Negative results are retained exactly.",
+      "nonvacuity": "The seventh row has positive and negative entries in its first two positions and the finite replay matches both.",
+      "quantifiers": "The recursion is indexed by a natural order and a natural input. Each step evaluates the preceding row twice.",
+      "scope_and_credit": "Source lines seven and eight implement exactly this convention, and the linked Lean definition has the same domain and subtraction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order twelve is excluded and does have a zero at forty-six. Order thirteen is the first included order.",
+      "clause": "orders",
+      "conclusion": "Every permitted order must have a row containing no exact zero. Bounding the range of r would weaken the conjecture.",
+      "definitions": "The inequality twelve less than r picks orders thirteen and above, with the same iterative difference at each order.",
+      "dependencies": "The order bound uses only the ordinary natural-number strict order. The related public experiments cannot change its range.",
+      "hypotheses": "There is no upper bound on r, and no positivity or asymptotic assumption about entries at any index.",
+      "nonvacuity": "The written bounded-order result checks order thirteen; the verified order-twelve example demonstrates the importance of the strict bound.",
+      "quantifiers": "All natural orders strictly greater than twelve are quantified, followed by every natural input in each selected row.",
+      "scope_and_credit": "Chai Wah Wu proposed the all-higher-orders claim in revision twenty-three, as the signed revision history records.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Input zero is still tested. It is position one, which cannot be confused with the absence marker.",
+      "clause": "none",
+      "conclusion": "Requiring every entry to be nonzero is equivalent to the source assertion that the first-zero position is zero in each higher order.",
+      "definitions": "The equality test is signed integer equality to zero. The position convention assigns a positive index to any actual zero.",
+      "dependencies": "The correspondence uses the least element of a nonempty set of natural indices, plus the checked recursion for the difference rows.",
+      "hypotheses": "An absence marker of zero in the first-position sequence therefore means absence in the entire row.",
+      "nonvacuity": "A finite initial segment can contain both signs and no zeros, so mixed signs do not supply a witness.",
+      "quantifiers": "After fixing any permitted order r, the conclusion quantifies all natural indices m, including m equal to zero.",
+      "scope_and_credit": "The target matches Wu’s conjecture. The bounded results and conditional Lean reductions are credited as partial evidence only.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d0152381f08534091c4dd36e4f87dab919e964cfd4d4be65138561cec673ed53",
+  "repository": "lean4human/L4H-20261226-163141-A8B3-WuStrictPartitionHigherDifferences",
+  "reviewer_operation": "site-review-Y-GEt30pSmZxXANUuxycA2RkDd3Pk5cxmd-rP2b2tRM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses cover the base count, the signed next-minus-current recurrence, the strictly higher orders, and the absence of any exact zero at any natural input. The one-based marker gives the stated equivalence to zero in the first-position sequence, and no finite range from related computations appears in the target.",
+  "source_digest": "dfc9276fe1f58c3a26c7e1350defbed1dc6a6543505e7f7fa4d1a80e1b27ee37",
+  "target_id": "proposition"
+}
