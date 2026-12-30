@@ -1,0 +1,7 @@
+'Wu.strict_partition_difference_parity_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wu.pentagonal_pair_power_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wu.odd_power_order_at_pentagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wu.order_sixteen_pentagonal_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wu.pentagonal_power_two_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wu.differenceRow_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wu.order_thirteen_at_eight_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]

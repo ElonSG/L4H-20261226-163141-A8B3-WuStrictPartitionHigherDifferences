@@ -1,0 +1,8 @@
+TargetWu
+PentagonalParity
+ParityMasks
+PowerTwoPentagonal
+PowerTwoStarts
+WuPartitionRows
+VerifyExamples
+MaskWitness

@@ -1,0 +1,4 @@
+order 2, starts scanned 0..=6, pentagonal pairs (0, 2) and (5, 7), exact differences 0 and 0
+order 4, starts scanned 0..=23, pentagonal pairs (1, 5) and (22, 26), exact differences 4 and 2
+order 8, starts scanned 0..=93, pentagonal pairs (7, 15) and (92, 100), exact differences -24 and 178
+order 16, starts scanned 0..=377, pentagonal pairs (35, 51) and (376, 392), exact differences 3174 and 1978590
